@@ -49,6 +49,33 @@ public class Services {
             "PINT",        0.473176473
     );
 
+    public Module convert(Module input) {
+        String from = input.getMetricsType().toUpperCase().trim();
+        String to   = input.getConvertedMetricType().toUpperCase().trim();
+        double val  = input.getMetricsValue();
+
+        double result;
+        if (TEMPERATURE_UNITS.contains(from)) {
+            result = convertTemperature(from, to, val);
+        } else if (LENGTH_UNITS.contains(from)) {
+            result = convertLength(from, to, val);
+        } else if (WEIGHT_UNITS.contains(from)) {
+            result = convertWeight(from, to, val);
+        } else if (VOLUME_UNITS.contains(from)) {
+            result = convertVolume(from, to, val);
+        } else {
+            throw new IllegalArgumentException(
+                "Unknown metricsType: '" + input.getMetricsType() + "'. " +
+                "Supported: CELSIUS, FAHRENHEIT, KELVIN, METER, KILOMETER, MILE, FOOT, " +
+                "INCH, CENTIMETER, YARD, KILOGRAM, GRAM, POUND, OUNCE, TON, " +
+                "LITER, MILLILITER, GALLON, CUP, FLUID_OUNCE, QUART, PINT."
+            );
+        }
+
+        input.setConvertedValue(result);
+        return input;
+    }
+
     private double convertTemperature(String from, String to, double value) {
         double celsius;
         switch (from) {
