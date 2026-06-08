@@ -39,6 +39,16 @@ public class Services {
             "TON",      1000.0
     );
 
+    private static final Map<String, Double> TO_LITER = Map.of(
+            "LITER",       1.0,
+            "MILLILITER",  0.001,
+            "GALLON",      3.785411784,
+            "CUP",         0.2365882,
+            "FLUID_OUNCE", 0.029573529,
+            "QUART",       0.946352946,
+            "PINT",        0.473176473
+    );
+
     private double convertTemperature(String from, String to, double value) {
         double celsius;
         switch (from) {
@@ -67,6 +77,14 @@ public class Services {
         if (!TO_KILOGRAM.containsKey(to))
             throw new IllegalArgumentException("Unknown weight unit: " + to);
         return value * TO_KILOGRAM.get(from) / TO_KILOGRAM.get(to);
+    }
+
+    private double convertVolume(String from, String to, double value) {
+        if (!TO_LITER.containsKey(from))
+            throw new IllegalArgumentException("Unknown volume unit: " + from);
+        if (!TO_LITER.containsKey(to))
+            throw new IllegalArgumentException("Unknown volume unit: " + to);
+        return value * TO_LITER.get(from) / TO_LITER.get(to);
     }
 
 }
