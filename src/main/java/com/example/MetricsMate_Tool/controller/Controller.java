@@ -1,9 +1,10 @@
 package com.example.MetricsMate_Tool.controller;
 
+import com.example.MetricsMate_Tool.module.Module;
 import com.example.MetricsMate_Tool.services.Services;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/metrics")
@@ -14,6 +15,11 @@ public class Controller {
     @Autowired
     public Controller(Services services) {
         this.services = services;
+    }
+
+    @PostMapping("/convert")
+    public ResponseEntity<Module> convertPost(@RequestBody Module input) {
+        return ResponseEntity.ok(services.convert(input));
     }
 
 }
