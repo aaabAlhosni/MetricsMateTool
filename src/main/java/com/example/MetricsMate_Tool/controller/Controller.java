@@ -22,4 +22,13 @@ public class Controller {
         return ResponseEntity.ok(services.convert(input));
     }
 
+    @GetMapping("/convert")
+    public ResponseEntity<Module> convertGet(
+            @RequestParam String metricsType,
+            @RequestParam String convertedMetricType,
+            @RequestParam double metricsValue) {
+        Module input = new Module(metricsType, convertedMetricType, metricsValue, 0.0);
+        return ResponseEntity.ok(services.convert(input));
+    }
+
 }
