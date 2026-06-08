@@ -7,4 +7,6 @@ public class Module {
     private double metricsValue;
     private double convertedValue;
 
+    public Module() {}
+
 }
