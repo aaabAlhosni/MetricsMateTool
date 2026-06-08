@@ -22,4 +22,9 @@ public class Module {
     public double getMetricsValue()        { return metricsValue; }
     public double getConvertedValue()      { return convertedValue; }
 
+    public void setMetricsType(String v)         { this.metricsType = v; }
+    public void setConvertedMetricType(String v) { this.convertedMetricType = v; }
+    public void setMetricsValue(double v)        { this.metricsValue = v; }
+    public void setConvertedValue(double v)      { this.convertedValue = v; }
+
 }
