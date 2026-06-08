@@ -17,4 +17,9 @@ public class Module {
         this.convertedValue = convertedValue;
     }
 
+    public String getMetricsType()         { return metricsType; }
+    public String getConvertedMetricType() { return convertedMetricType; }
+    public double getMetricsValue()        { return metricsValue; }
+    public double getConvertedValue()      { return convertedValue; }
+
 }
