@@ -3,6 +3,7 @@ package com.example.MetricsMate_Tool.services;
 import com.example.MetricsMate_Tool.module.Module;
 import org.springframework.stereotype.Service;
 
+import java.util.Map;
 import java.util.Set;
 
 @Service
@@ -20,6 +21,16 @@ public class Services {
     private static final Set<String> VOLUME_UNITS =
             Set.of("LITER", "MILLILITER", "GALLON", "CUP", "FLUID_OUNCE", "QUART", "PINT");
 
+    private static final Map<String, Double> TO_METER = Map.of(
+            "METER",      1.0,
+            "KILOMETER",  1000.0,
+            "MILE",       1609.344,
+            "FOOT",       0.3048,
+            "INCH",       0.0254,
+            "CENTIMETER", 0.01,
+            "YARD",       0.9144
+    );
+
     private double convertTemperature(String from, String to, double value) {
         double celsius;
         switch (from) {
@@ -32,6 +43,14 @@ public class Services {
             case "KELVIN":     return celsius + 273.15;
             default:           return celsius;
         }
+    }
+
+    private double convertLength(String from, String to, double value) {
+        if (!TO_METER.containsKey(from))
+            throw new IllegalArgumentException("Unknown length unit: " + from);
+        if (!TO_METER.containsKey(to))
+            throw new IllegalArgumentException("Unknown length unit: " + to);
+        return value * TO_METER.get(from) / TO_METER.get(to);
     }
 
 }
