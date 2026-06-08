@@ -4,5 +4,7 @@ public class Module {
 
     private String metricsType;
     private String convertedMetricType;
+    private double metricsValue;
+    private double convertedValue;
 
 }
