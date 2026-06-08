@@ -31,6 +31,14 @@ public class Services {
             "YARD",       0.9144
     );
 
+    private static final Map<String, Double> TO_KILOGRAM = Map.of(
+            "KILOGRAM", 1.0,
+            "GRAM",     0.001,
+            "POUND",    0.45359237,
+            "OUNCE",    0.028349523,
+            "TON",      1000.0
+    );
+
     private double convertTemperature(String from, String to, double value) {
         double celsius;
         switch (from) {
@@ -51,6 +59,14 @@ public class Services {
         if (!TO_METER.containsKey(to))
             throw new IllegalArgumentException("Unknown length unit: " + to);
         return value * TO_METER.get(from) / TO_METER.get(to);
+    }
+
+    private double convertWeight(String from, String to, double value) {
+        if (!TO_KILOGRAM.containsKey(from))
+            throw new IllegalArgumentException("Unknown weight unit: " + from);
+        if (!TO_KILOGRAM.containsKey(to))
+            throw new IllegalArgumentException("Unknown weight unit: " + to);
+        return value * TO_KILOGRAM.get(from) / TO_KILOGRAM.get(to);
     }
 
 }
